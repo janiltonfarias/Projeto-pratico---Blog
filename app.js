@@ -5,9 +5,7 @@
     const app = express()
     const admin = require("./routes/admin")
     const path = require("path")
-
-
-    //const mongoose = require("mongoose")
+    const mongoose = require("mongoose")
 
 // Configuraçoes
     // Body Parser
@@ -17,6 +15,12 @@
         app.engine('handlebars', engine({ defaultLayout: 'main' }))
         app.set('view engine', 'handlebars')
     // Mongoose
+        mongoose.Promise = global.Promise
+        mongoose.connect("mongodb://localhost/blogapp").then(() => {
+            console.log("Conectado ao mongo")
+        }).catch((err) => {
+            console.log("Erro ao se conectar: " + err)
+        })
 
     // Public
     app.use(express.static(path.join(__dirname,"public")))
